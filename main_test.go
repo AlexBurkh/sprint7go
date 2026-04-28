@@ -93,8 +93,14 @@ func TestCafeSearch(t *testing.T) {
 		require.Equal(t, http.StatusOK, response.Code)
 		count := 0
 		if len(response.Body.String()) > 0 {
-			count = len(strings.Split(response.Body.String(), ","))
+			cafes := strings.Split(response.Body.String(), ",")
+			for _, c := range cafes {
+				errMsg := fmt.Sprintf("want: %s in %s", v.search, c)
+				assert.True(t, strings.Contains(strings.ToLower(c), v.search), errMsg)
+			}
+			count = len(cafes)
 		}
 		assert.Equal(t, v.want, count)
+
 	}
 }
